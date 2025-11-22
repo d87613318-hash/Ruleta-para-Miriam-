@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ruleta para Miriam</title>
+<style>
+    body {
+        background: #f7f7f7;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding-top: 20px;
+    }
+    h1 {
+        color: #333;
+        margin-bottom: 10px;
+    }
+    #canvas {
+        margin-top: 20px;
+        background: white;
+        border-radius: 50%;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+    button {
+        margin-top: 25px;
+        padding: 12px 22px;
+        font-size: 18px;
+        border: none;
+        background: #ff4d6d;
+        color: white;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #e63b5a;
+    }
+    #resultado {
+        font-size: 22px;
+        margin-top: 25px;
+        font-weight: bold;
+        color: #444;
+    }
+</style>
+</head>
+<body>
+
+<h1>🎡 Ruleta para Miriam 🎡</h1>
+
+<canvas id="canvas" width="350" height="350"></canvas>
+
+<button onclick="girar()">Girar Ruleta</button>
+
+<div id="resultado"></div>
+
+<script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const opciones = [
+        "Vamos a la Floresta este jueves",
+        "Cupón por 300 soles",
+        "Te regalo la cuenta de Kaiser",
+        "Nos olvidamos para siempre",
+        "Salimos este jueves"
+    ];
+
+    const colores = ["#ffadad", "#ffd6a5", "#fdffb6", "#caffbf", "#9bf6ff"];
+
+    function dibujarRuleta() {
+        const size = opciones.length;
+        const angulo = 2 * Math.PI / size;
+
+        for (let i = 0; i < size; i++) {
+            ctx.beginPath();
+            ctx.moveTo(175, 175);
+            ctx.arc(175, 175, 170, i * angulo, (i + 1) * angulo);
+            ctx.fillStyle = colores[i];
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.save();
+            ctx.translate(175, 175);
+            ctx.rotate(i * angulo + angulo / 2);
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#333";
+            ctx.font = "16px Arial";
+            ctx.fillText(opciones[i], 160, 10);
+            ctx.restore();
+        }
+    }
+
+    function girar() {
+        const ganador = Math.floor(Math.random() * opciones.length);
+        document.getElementById("resultado").innerHTML = "Resultado: <br><br>✨ " + opciones[ganador] + " ✨";
+    }
+
+    dibujarRuleta();
+</script>
+
+</body>
+</html>
